@@ -1,0 +1,117 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- Central / shared settings -->
+	<PropertyGroup>
+		<Configurations>Debug;Release;R20;R21;R22;R23;R24;R25</Configurations>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+		<AssemblyName>Library_Testing</AssemblyName>
+		<RootNamespace>Library_Testing</RootNamespace>
+		<OutputType>Library</OutputType>
+		<LangVersion>8.0</LangVersion>
+		<Deterministic>true</Deterministic>
+		<Nullable>enable</Nullable>
+		<Platforms>x64</Platforms>
+		<UseWPF>true</UseWPF>
+	</PropertyGroup>
+
+	<!-- Default (Debug/Release) -->
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug' Or '$(Configuration)' == 'Release'">
+		<TargetFramework>net48</TargetFramework>
+		<OutputPath>bin\$(Configuration)\</OutputPath>
+		<PlatformTarget>x64</PlatformTarget>
+		<Prefer32Bit>false</Prefer32Bit>
+		<AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+		<GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+	</PropertyGroup>
+
+	<!-- R20 (Revit 2020) -->
+	<PropertyGroup Condition="'$(Configuration)' == 'R20'">
+		<TargetFramework>net48</TargetFramework>
+		<DefineConstants>R20</DefineConstants>
+		<OutputPath>bin\R20\</OutputPath>
+		<PlatformTarget>x64</PlatformTarget>
+		<Prefer32Bit>false</Prefer32Bit>
+		<RevitVersion>2020</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- R21 (Revit 2021) -->
+	<PropertyGroup Condition="'$(Configuration)' == 'R21'">
+		<TargetFramework>net48</TargetFramework>
+		<DefineConstants>R21</DefineConstants>
+		<OutputPath>bin\R21\</OutputPath>
+		<PlatformTarget>x64</PlatformTarget>
+		<Prefer32Bit>false</Prefer32Bit>
+		<RevitVersion>2021</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- R22 (Revit 2022) -->
+	<PropertyGroup Condition="'$(Configuration)' == 'R22'">
+		<TargetFramework>net48</TargetFramework>
+		<DefineConstants>R22</DefineConstants>
+		<OutputPath>bin\R22\</OutputPath>
+		<PlatformTarget>x64</PlatformTarget>
+		<Prefer32Bit>false</Prefer32Bit>
+		<RevitVersion>2022</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- R23 (Revit 2023) -->
+	<PropertyGroup Condition="'$(Configuration)' == 'R23'">
+		<TargetFramework>net48</TargetFramework>
+		<DefineConstants>R23</DefineConstants>
+		<OutputPath>bin\R23\</OutputPath>
+		<PlatformTarget>x64</PlatformTarget>
+		<Prefer32Bit>false</Prefer32Bit>
+		<RevitVersion>2023</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- R24 (Revit 2024) -->
+	<PropertyGroup Condition="'$(Configuration)' == 'R24'">
+		<TargetFramework>net48</TargetFramework>
+		<DefineConstants>R24</DefineConstants>
+		<OutputPath>bin\R24\</OutputPath>
+		<PlatformTarget>x64</PlatformTarget>
+		<Prefer32Bit>false</Prefer32Bit>
+		<RevitVersion>2024</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- R25 (Revit 2025) -->
+	<PropertyGroup Condition="'$(Configuration)' == 'R25'">
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<DefineConstants>R25</DefineConstants>
+		<OutputPath>bin\R25\</OutputPath>
+		<PlatformTarget>x64</PlatformTarget>
+		<Prefer32Bit>false</Prefer32Bit>
+		<RevitVersion>2025</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- Revit references resolved from the dynamic RevitInstallDir (applies to all Revit configurations) -->
+	<ItemGroup Condition="'$(Configuration)' == 'R20' Or '$(Configuration)' == 'R21' Or '$(Configuration)' == 'R22' Or '$(Configuration)' == 'R23' Or '$(Configuration)' == 'R24' Or '$(Configuration)' == 'R25'">
+		<Reference Include="RevitAPI">
+			<HintPath>$(RevitInstallDir)RevitAPI.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="RevitAPIUI">
+			<HintPath>$(RevitInstallDir)RevitAPIUI.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+	</ItemGroup>
+
+	<!-- WPF references (kept because UseWPF is true) -->
+	<ItemGroup>
+	  <Reference Include="PresentationCore" />
+	  <Reference Include="PresentationFramework" />
+	  <Reference Include="WindowsBase" />
+	</ItemGroup>
+
+</Project>
