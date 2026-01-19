@@ -1,0 +1,1 @@
+This repository is a reference implementation that demonstrates how I design reusable abstraction layers over the Autodesk Revit API. It is intentionally scoped to highlight architecture, patterns, and extensibility rather than to provide a complete production SDK.
