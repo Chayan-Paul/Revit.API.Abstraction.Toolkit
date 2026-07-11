@@ -1,5 +1,6 @@
 ﻿using Autodesk.Revit.DB;
 using Revit_Library.AxiomElement;
+using Revit_Library.AxiomView;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,7 +18,7 @@ namespace Revit_Library
             Application = axiomApplication;
             RevitDocument = revitDocument;
         }
-        public Document NativeObj => RevitDocument;
+        internal Document NativeObj => RevitDocument;
         public IAxiomApplication Parent => Application;
         public string DocumentName => RevitDocument.Title;
         public string DocumentPath => RevitDocument.PathName;
@@ -35,6 +36,16 @@ namespace Revit_Library
                 return new AxiomElement.AxiomElement(this, revitElement);
             else
                 return null;
+        }
+
+        internal IAxiomPlanView GetPlanViewByName(string viewName) 
+        {
+            ViewPlan planView = new FilteredElementCollector(RevitDocument)
+                .OfClass(typeof(ViewPlan))
+                .Cast<ViewPlan>()
+                .FirstOrDefault(v => v.Name.Equals(viewName, StringComparison.OrdinalIgnoreCase));
+
+            return new AxiomPlanView(this, planView);
         }
     }
 }

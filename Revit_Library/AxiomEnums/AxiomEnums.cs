@@ -121,6 +121,25 @@ namespace Revit_Library.AxiomEnums
                 Analytical = 1702,
                 Internal = 1703
             }
+
+            public enum BuiltInCategory
+            {
+                Unknown = 1709,
+                Walls = 1710,
+                Floors = 1711,
+                Ceilings = 1712,
+                Roofs = 1713,
+                Doors = 1714,
+                Windows = 1715,
+                Furniture = 1716,
+                PlumbingFixtures = 1717,
+                ElectricalFixtures = 1718,
+                MechanicalEquipment = 1719,
+                Pipes = 1720,
+                Ducts = 1721,
+                Conduits = 1722,
+                CableTray = 1723
+            }
         }
 
         public static class Family

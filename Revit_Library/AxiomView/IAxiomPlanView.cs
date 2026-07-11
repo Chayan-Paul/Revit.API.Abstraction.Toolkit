@@ -1,4 +1,5 @@
 ﻿using Revit_Library.AxiomElement;
+using Revit_Library.AxiomEnums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,5 +18,9 @@ namespace Revit_Library.AxiomView
         IAxiomElement GetElementInView(int elementId);
 
         List<IAxiomElement> GetAllElementsInView();
+
+        List<IAxiomElement> GetListOfConnectedElement(IAxiomElement axiomElement);
+
+        
     }
 }
