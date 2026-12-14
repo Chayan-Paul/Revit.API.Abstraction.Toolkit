@@ -2,6 +2,8 @@
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using Revit_Library;
+using Revit_Library.AxiomElement;
+using Revit_Library.AxiomView;
 
 namespace Library_Test
 {
@@ -14,8 +16,17 @@ namespace Library_Test
             UIApplication uIApplication = commandData.Application;
             IAxiomApplication axiomApplication = new AxiomApplication(uIApplication);
             IAxiomDocument axiomDocument = axiomApplication.GetActiveDocument();
-            string docName = axiomDocument.DocumentName;
-            TaskDialog.Show("Revit Document", $"The active document name is: {docName}");
+            IAxiomPlanView axiomPlanView = axiomDocument.ActiveView;
+            IAxiomElement axiomElement = axiomPlanView.GetElementInView(530082);
+            List<IAxiomElement> connectedElements = axiomPlanView.GetListOfConnectedElement(axiomElement);
+
+
+
+
+
+
+            //  string docName = axiomDocument.DocumentName;
+            //TaskDialog.Show("Revit Document", $"The active document name is: {docName}");
             return Result.Succeeded;
         }
     }
