@@ -13,25 +13,53 @@ using System.Threading.Tasks;
 
 namespace Revit_Library.AxiomView
 {
+    /// <summary>
+    /// Provides an abstraction over the native Revit ViewPlan
+    /// for view properties, element retrieval, category filtering,
+    /// and MEP element connectivity.
+    /// </summary>
     internal class AxiomPlanView : IAxiomPlanView
     {
         private readonly Autodesk.Revit.DB.ViewPlan RevitPlanView;
 
         internal IAxiomDocument AxiomDocument;
 
+        /// <summary>
+        /// Gets the underlying native Revit ViewPlan instance.
+        /// </summary>
         internal ViewPlan NativeObj => RevitPlanView;
 
+        /// <summary>
+        /// Initializes the plan view wrapper using the parent Axiom
+        /// document and native Revit plan view.
+        /// </summary>
+        /// <param name="axiomDocument">The parent Axiom document.</param>
+        /// <param name="viewPlan">The native Revit plan view.</param>
         internal AxiomPlanView(IAxiomDocument axiomDocument, Autodesk.Revit.DB.ViewPlan viewPlan)
         {
             AxiomDocument = axiomDocument;
             RevitPlanView = viewPlan;
         }
-        public int Id => RevitPlanView.Id.IntegerValue;
 
+        /// <summary>
+        /// Gets the element identifier of the plan view.
+        /// </summary>
+        public int Id => RevitPlanView.Id.IntegerValue;
+        /// <summary>
+        /// Gets the name of the plan view.
+        /// </summary>
         public string ViewName => RevitPlanView.Name;
 
+        /// <summary>
+        /// Gets the parent Axiom document associated with the plan view.
+        /// </summary>
         public IAxiomDocument ParentDocument => AxiomDocument;
 
+        /// <summary>
+        /// Retrieves all valid element instances within the scope
+        /// of the plan view, excluding element types.
+        /// </summary>
+        /// <returns>A collection of IAxiomElement instances.</returns>
         public List<IAxiomElement> GetAllElementsInView()
         {
             var document = RevitPlanView.Document;
@@ -50,6 +78,15 @@ namespace Revit_Library.AxiomView
             return axiomElements;
         }
 
+        /// <summary>
+        /// Retrieves a valid element within the plan view
+        /// using its element identifier.
+        /// </summary>
+        /// <param name="elementId">The identifier of the element.</param>
+        /// <returns>
+        /// The corresponding IAxiomElement instance, or null
+        /// if the element is not found or is invalid.
+        /// </returns>
         public IAxiomElement GetElementInView(int elementId)
         {
             var document = RevitPlanView.Document;
@@ -66,6 +103,12 @@ namespace Revit_Library.AxiomView
                 return null;
         }
 
+        /// <summary>
+        /// Retrieves all valid element instances belonging to the
+        /// specified category within the plan view.
+        /// </summary>
+        /// <param name="category">The category used to filter elements.</param>
+        /// <returns>A collection of matching IAxiomElement instances.</returns>
         public List<IAxiomElement> GetListOfElementsByCategory(AxiomEnum.Category.BuiltInCategory category)
         {
             List<IAxiomElement> elementsByCategory = new List<IAxiomElement>();
@@ -88,6 +131,15 @@ namespace Revit_Library.AxiomView
             return elementsByCategory;
         }
 
+        /// <summary>
+        /// Retrieves connected elements by examining the connectors
+        /// of supported MEP elements within the plan view that
+        /// belong to the category of the specified element.
+        /// </summary>
+        /// <param name="axiomElement">
+        /// The reference element used to determine the MEP category.
+        /// </param>
+        /// <returns>A collection of connected IAxiomElement instances.</returns>
         public List<IAxiomElement> GetListOfConnectedElement(IAxiomElement axiomElement)
         {
             List<IAxiomElement> connectedElements = new List<IAxiomElement>();
@@ -141,6 +193,15 @@ namespace Revit_Library.AxiomView
             return connectedElements;
         }
 
+        /// <summary>
+        /// Examines the connectors of a supported MEP element
+        /// and adds the referenced connected elements to the
+        /// supplied collection, excluding the source element itself.
+        /// </summary>
+        /// <param name="element">The source MEP element.</param>
+        /// <param name="connectedElements">
+        /// The collection used to accumulate connected elements.
+        /// </param>
         private void ConnectedElement(Element element, ref List<IAxiomElement> connectedElements)
         {
             if (element != null)

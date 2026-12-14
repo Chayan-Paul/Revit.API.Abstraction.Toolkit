@@ -9,21 +9,51 @@ using System.Windows.Controls;
 
 namespace Revit_Library.AxiomElement
 {
+    /// <summary>
+    /// Provides an abstraction over the native Revit Element
+    /// for accessing element properties and category information.
+    /// </summary>
     internal class AxiomElement : IAxiomElement
     {
         private readonly Element RevitElement;
-        internal IAxiomDocument AxiomDocument;
+        private readonly IAxiomDocument AxiomDocument;
+
+        /// <summary>
+        /// Gets the underlying native Revit Element instance.
+        /// </summary>
         internal Element NativeObject => RevitElement;
+
+        /// <summary>
+        /// Initializes the element wrapper using the parent Axiom
+        /// document and native Revit element.
+        /// </summary>
+        /// <param name="axiomDocument">The parent Axiom document.</param>
+        /// <param name="revitElement">The native Revit element.</param>
         internal AxiomElement(IAxiomDocument axiomDocument, Element revitElement)
         {
             AxiomDocument = axiomDocument;
             RevitElement = revitElement;
         }
+
+        /// <summary>
+        /// Gets the unique identifier of the element within its document.
+        /// </summary>
         public int Id => RevitElement.Id.IntegerValue;
 
+        /// <summary>
+        /// Gets the name of the element.
+        /// </summary>
         public string Name => RevitElement.Name;
 
-
+        /// <summary>
+        /// Maps the native Revit built-in category to the corresponding
+        /// Axiom built-in category, maintaining independence from
+        /// native Revit category definitions.
+        /// </summary>
+        /// <returns>
+        /// The corresponding Axiom built-in category, or Unknown
+        /// if the category is unavailable or unsupported.
+        /// </returns>
         //This method maps the Revit BuiltInCategory to the AxiomEnum BuiltInCategory. If the category is not recognized, it returns AxiomEnum.Category.BuiltInCategory.Unknown.
         public AxiomEnum.Category.BuiltInCategory GetElementCategory()
         {

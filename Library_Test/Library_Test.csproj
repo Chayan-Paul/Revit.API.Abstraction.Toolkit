@@ -1,27 +1,126 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>	 
-    <Configurations>Debug;Release;R23</Configurations>
-  </PropertyGroup>
+	<!-- Shared project settings -->
+	<PropertyGroup>
+		<Configurations>Debug;Release;R20;R21;R22;R23;R24;R25</Configurations>
 
+		<AssemblyName>Library_Test</AssemblyName>
+		<RootNamespace>Library_Test</RootNamespace>
 
+		<OutputType>Library</OutputType>
+		<LangVersion>8.0</LangVersion>
+		<Deterministic>true</Deterministic>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Revit_Library\Revit_Library.csproj" />
-  </ItemGroup>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>disable</ImplicitUsings>
 
-  <ItemGroup>
-    <Reference Include="RevitAPI">
-      <HintPath>..\..\..\..\..\..\Program Files\Autodesk\Revit 2023\RevitAPI.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="RevitAPIUI">
-      <HintPath>..\..\..\..\..\..\Program Files\Autodesk\Revit 2023\RevitAPIUI.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
+		<Platforms>x64</Platforms>
+		<PlatformTarget>x64</PlatformTarget>
+		<Prefer32Bit>false</Prefer32Bit>
+
+		<!-- Keep true only when this project contains WPF windows -->
+		<UseWPF>true</UseWPF>
+	</PropertyGroup>
+
+	<!-- Default Debug and Release -->
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug' Or '$(Configuration)' == 'Release'">
+		<TargetFramework>net48</TargetFramework>
+		<OutputPath>bin\$(Configuration)\</OutputPath>
+
+		<AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+		<GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+
+		<!-- Default Revit version for normal Debug/Release -->
+		<RevitVersion>2023</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- Revit 2020 -->
+	<PropertyGroup Condition="'$(Configuration)' == 'R20'">
+		<TargetFramework>net48</TargetFramework>
+		<DefineConstants>TRACE;R20</DefineConstants>
+		<OutputPath>bin\R20\</OutputPath>
+
+		<RevitVersion>2020</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- Revit 2021 -->
+	<PropertyGroup Condition="'$(Configuration)' == 'R21'">
+		<TargetFramework>net48</TargetFramework>
+		<DefineConstants>TRACE;R21</DefineConstants>
+		<OutputPath>bin\R21\</OutputPath>
+
+		<RevitVersion>2021</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- Revit 2022 -->
+	<PropertyGroup Condition="'$(Configuration)' == 'R22'">
+		<TargetFramework>net48</TargetFramework>
+		<DefineConstants>TRACE;R22</DefineConstants>
+		<OutputPath>bin\R22\</OutputPath>
+
+		<RevitVersion>2022</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- Revit 2023 -->
+	<PropertyGroup Condition="'$(Configuration)' == 'R23'">
+		<TargetFramework>net48</TargetFramework>
+		<DefineConstants>TRACE;R23</DefineConstants>
+		<OutputPath>bin\R23\</OutputPath>
+
+		<RevitVersion>2023</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- Revit 2024 -->
+	<PropertyGroup Condition="'$(Configuration)' == 'R24'">
+		<TargetFramework>net48</TargetFramework>
+		<DefineConstants>TRACE;R24</DefineConstants>
+		<OutputPath>bin\R24\</OutputPath>
+
+		<RevitVersion>2024</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- Revit 2025 -->
+	<PropertyGroup Condition="'$(Configuration)' == 'R25'">
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<DefineConstants>TRACE;R25</DefineConstants>
+		<OutputPath>bin\R25\</OutputPath>
+
+		<RevitVersion>2025</RevitVersion>
+		<RevitInstallDir>$(ProgramFiles)\Autodesk\Revit $(RevitVersion)\</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- Reference your shared Revit library -->
+	<ItemGroup>
+		<ProjectReference Include="..\Revit_Library\Revit_Library.csproj" />
+	</ItemGroup>
+
+	<!-- Revit API references -->
+	<ItemGroup Condition="
+		'$(Configuration)' == 'Debug'
+		Or '$(Configuration)' == 'Release'
+		Or '$(Configuration)' == 'R20'
+		Or '$(Configuration)' == 'R21'
+		Or '$(Configuration)' == 'R22'
+		Or '$(Configuration)' == 'R23'
+		Or '$(Configuration)' == 'R24'
+		Or '$(Configuration)' == 'R25'">
+
+		<Reference Include="RevitAPI">
+			<HintPath>$(RevitInstallDir)RevitAPI.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+
+		<Reference Include="RevitAPIUI">
+			<HintPath>$(RevitInstallDir)RevitAPIUI.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+
+	</ItemGroup>
 
 </Project>
